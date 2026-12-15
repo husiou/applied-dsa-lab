@@ -60,4 +60,16 @@ class HuffmanCoding:
     # a dictionary of codes for each character
     @staticmethod
     def _get_char_codes(huffman_tree_root:HuffmanNode)->Dict:
-        
+        codes = {}
+        def get_codes(node, cur_code):
+            if node is None:
+                return
+
+            if node.left is None and node.right is None:
+                codes[node.value] = cur_code
+                return
+            
+            get_codes(node.left, cur_code + "0")
+            get_codes(node.right, cur_code + "1")
+        get_codes(huffman_tree_root, "")
+        return codes
