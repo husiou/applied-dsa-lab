@@ -28,8 +28,10 @@ class HuffmanCoding:
         for num in encoding:
             if num == "0":
                 cur_node = cur_node.left
-            else:
+            elif num == "1":
                 cur_node = cur_node.right
+            else:
+                raise ValueError("bit must be 0 or 1")
             if cur_node.left is None and cur_node.right is None:
                 decoded_string += cur_node.value
                 cur_node = huffman_tree

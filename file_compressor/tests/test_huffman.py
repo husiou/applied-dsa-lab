@@ -18,6 +18,13 @@ class TestHuffmanCoding(TestCase):
         self.assertEqual("0000", encoded)
         self.assertEqual(text, HuffmanCoding.decode(tree, encoded))
 
+    def test_invalid_bit_decode(self):
+        left = HuffmanNode("A", 1)
+        right = HuffmanNode("B", 1)
+
+        root = HuffmanNode(None, 2, left, right)
+
+        self.assertRaises(ValueError, HuffmanCoding.decode, root, "x")
     def test_gen_pri_queue(self):
         test = "banana"
         res = HuffmanCoding._generate_priority_queue( test)
