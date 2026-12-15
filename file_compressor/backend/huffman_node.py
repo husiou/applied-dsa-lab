@@ -1,6 +1,6 @@
 class HuffmanNode:
     def __init__(self, 
-                 value:str, 
+                 value:str | None, 
                  weight:int,
                  left:"HuffmanNode" =None, 
                  right: "HuffmanNode" =None) -> None:

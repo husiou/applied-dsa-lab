@@ -18,6 +18,11 @@ class HuffmanCoding:
     # Takes the huffman tree root and the encoded string and decodes the message
     @staticmethod
     def decode(huffman_tree:HuffmanNode, encoding:str)->str:
+        # sequence of a signel char, return that char * len
+        if huffman_tree.left is None and huffman_tree.right is None:
+            if any(bit != "0" for bit in encoding):
+                raise ValueError("Invalid encding for a single char tree")
+            return huffman_tree.value * len(encoding)
         decoded_string = ""
         cur_node = huffman_tree
         for num in encoding:
@@ -53,20 +58,21 @@ class HuffmanCoding:
         while pqueue.size() > 1:
             left = pqueue.dequeue()
             right = pqueue.dequeue()
-            parent = HuffmanNode(str | None, left.weight + right.weight, left, right)
+            parent = HuffmanNode(None, left.weight + right.weight, left, right)
             pqueue.enqueue(parent.weight, parent)
         return pqueue.dequeue()
     # Traverses the Huffman tree to find the binary codes for each character and returns
     # a dictionary of codes for each character
     @staticmethod
     def _get_char_codes(huffman_tree_root:HuffmanNode)->Dict:
+        
         codes = {}
         def get_codes(node, cur_code):
             if node is None:
                 return
 
             if node.left is None and node.right is None:
-                codes[node.value] = cur_code
+                codes[node.value] = cur_code or "0"
                 return
             
             get_codes(node.left, cur_code + "0")

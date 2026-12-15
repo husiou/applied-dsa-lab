@@ -10,6 +10,14 @@ class TestHuffmanCoding(TestCase):
         decoded = HuffmanCoding.decode(tree, encoded)
 
         self.assertEqual(text, decoded)
+
+    def test_single_character_encode_decode(self):
+        text = "aaaa"
+        tree, encoded = HuffmanCoding.encode(text)
+
+        self.assertEqual("0000", encoded)
+        self.assertEqual(text, HuffmanCoding.decode(tree, encoded))
+
     def test_gen_pri_queue(self):
         test = "banana"
         res = HuffmanCoding._generate_priority_queue( test)
