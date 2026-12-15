@@ -1,6 +1,8 @@
 # Learning and Implementation Tasks
 
-This project combines a Python Huffman-compression implementation with a Flask API and a browser front end. The tasks below follow a suggested learning order; complete them in small, testable stages.
+This project is the first stage of Applied DSA Lab: a Python Huffman-compression implementation with a shared browser frontend and a local API. Keep this project's Python code in `file_compressor/backend/` and its tests in `file_compressor/tests/`. Other projects can have their own `backend/` and `tests/` folders; the shared browser frontend stays in `frontend/`. The API framework is a later choice, not a prerequisite for learning Huffman coding.
+
+Work through the tasks in order, at your own pace. The goal is to understand and write the implementation yourself. Use these tasks as a roadmap and ask for hints, explanations, or code review when you get stuck.
 
 ## 1. Strengthen the Python foundations
 
@@ -27,7 +29,7 @@ This project combines a Python Huffman-compression implementation with a Flask A
 
 ## 2. Implement the priority queue
 
-The heap-based queue is in `backend/pri_queue.py`.
+The existing heap-based queue is in `file_compressor/backend/pri_queue.py`.
 
 - Verify enqueue and dequeue behavior with ascending priorities.
 - Verify parent, child, bubble-up, and bubble-down index calculations.
@@ -49,7 +51,7 @@ The heap-based queue is in `backend/pri_queue.py`.
 
 ## 3. Implement Huffman encoding
 
-The unfinished methods are in `backend/huffman_coding.py`.
+The unfinished methods are in `file_compressor/backend/huffman_coding.py`.
 
 - Count the frequency of each character.
 - Create one leaf node for each character.
@@ -59,7 +61,7 @@ The unfinished methods are in `backend/huffman_coding.py`.
 - Traverse the tree to generate a 0/1 code for each character.
 - Encode the original text using those codes.
 
-Use `backend/tests/basic_test.py` as the starting point, and add cases for:
+Use `file_compressor/tests/basic_test.py` as the starting point, and add cases for:
 
 - A single-character input
 - Repeated characters
@@ -87,7 +89,7 @@ Use `backend/tests/basic_test.py` as the starting point, and add cases for:
 - Follow left for `0` and right for `1`.
 - Append a character whenever a leaf is reached.
 - Reset the traversal at the root.
-- Add tests for all characters in `backend/tests/basic_test.py`.
+- Add tests for all characters in `file_compressor/tests/basic_test.py`.
 
 Handle invalid encodings explicitly rather than allowing an index or `None` error to appear later.
 
@@ -125,20 +127,22 @@ The design can store a frequency table in a file header or serialize the tree it
 - [Python binary file I/O](https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files)
 - [Bitwise operations in Python](https://docs.python.org/3/library/operator.html)
 
-## 6. Build the Flask backend
+## 6. Add a local Python API
 
-Start with `backend/app.py` and `backend/file_handler.py`.
+Keep the API specific to the file compressor in `file_compressor/backend/`, separate from the shared frontend and the compression algorithm.
 
-- Add a route that accepts an uploaded file.
+- Choose a lightweight Python web framework only when the algorithm and file format work. Flask is one option, not a requirement.
+- Add an endpoint that accepts an uploaded file.
 - Validate file type, size, and required fields.
 - Run the Huffman pipeline on the uploaded content.
 - Return the compressed file as a download.
 - Add a decompression route or clearly document that decompression is not yet supported.
 - Return JSON error responses with useful HTTP status codes.
+- Run the API on the local machine; do not upload files to a hosted service.
 
 ### Concepts to learn
 
-- Flask routes and methods
+- HTTP routes and methods (using Flask if you choose it)
 - Multipart file uploads
 - Request and response objects
 - Temporary storage
@@ -148,17 +152,17 @@ Start with `backend/app.py` and `backend/file_handler.py`.
 
 ### Resources
 
-- [Flask quickstart](https://flask.palletsprojects.com/en/stable/quickstart/)
-- [Flask file uploads](https://flask.palletsprojects.com/en/stable/patterns/fileuploads/)
-- [Flask test client](https://flask.palletsprojects.com/en/stable/testing/)
-- [Flask response API](https://flask.palletsprojects.com/en/stable/api/#flask.Response)
+- [Flask quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) (if you choose Flask)
+- [Flask file uploads](https://flask.palletsprojects.com/en/stable/patterns/fileuploads/) (if you choose Flask)
+- [Flask test client](https://flask.palletsprojects.com/en/stable/testing/) (if you choose Flask)
+- [Flask response API](https://flask.palletsprojects.com/en/stable/api/#flask.Response) (if you choose Flask)
 
-## 7. Build the front end
+## 7. Build the shared front end
 
-The page currently has no controls in `frontend/index.html`.
+The shared page currently has no controls in `frontend/index.html`. Keep it reusable so later projects can add their own views without moving the algorithms into browser code.
 
 - Add an accessible file input and compression button.
-- Use `fetch` or `XMLHttpRequest` to call the Flask endpoint.
+- Use `fetch` or `XMLHttpRequest` to call the local Python API.
 - Display upload progress or a loading state.
 - Handle success by downloading the returned file.
 - Display clear error messages for invalid files and server failures.

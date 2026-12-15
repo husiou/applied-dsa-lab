@@ -1,6 +1,6 @@
 from unittest import TestCase
-from huffman_node import HuffmanNode
-from huffman_coding import Huffman
+from file_compressor.backend.huffman_node import HuffmanNode
+from file_compressor.backend.huffman_coding import HuffmanCoding
 
 
 class FullFileTest:

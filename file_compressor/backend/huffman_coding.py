@@ -1,6 +1,6 @@
 from typing import Dict, Tuple
-from huffman_node import HuffmanNode
-from pri_queue import PriorityQueue
+from .huffman_node import HuffmanNode
+from .pri_queue import PriorityQueue
 
 class HuffmanCoding:
     # Encodes a string and returns the huffman tree and the resulting binary sequence
@@ -33,15 +33,31 @@ class HuffmanCoding:
     # based on how many times a character appears. Smaller counts should come off the pqueue first.
     @staticmethod
     def _generate_priority_queue(input_string:str)->PriorityQueue:
-        return
+        char_counts: dict[str, int] = {}
+        for i in range(len(input_string)):
+            if input_string[i] in char_counts:
+                char_counts[input_string[i]] += 1 
+            else:
+                char_counts[input_string[i]] = 1
+        min_queue = PriorityQueue()
+        for char_key, count in char_counts.items():
+            node = HuffmanNode(char_key, count)
+            min_queue.enqueue(count, node)
+        return min_queue
+            
     # Builds a Huffman tree based on a priority queue using the Huffman Algorithm.
     # Dequeue 2 items at a time from the pqueue, put them under a new node, then enqueue the new node.
     # Repeat until you have only 1 node. 
     @staticmethod
     def _generate_huffman_tree(pqueue:PriorityQueue)->HuffmanNode:
-        return
+        while pqueue.size() > 1:
+            left = pqueue.dequeue()
+            right = pqueue.dequeue()
+            parent = HuffmanNode(str | None, left.weight + right.weight, left, right)
+            pqueue.enqueue(parent.weight, parent)
+        return pqueue.dequeue()
     # Traverses the Huffman tree to find the binary codes for each character and returns
     # a dictionary of codes for each character
     @staticmethod
     def _get_char_codes(huffman_tree_root:HuffmanNode)->Dict:
-        return
+        
