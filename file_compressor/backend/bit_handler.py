@@ -19,5 +19,5 @@ class BitHandler:
             unpacked += byte_as_binary
 
         if padding_bits > 0:
-            bit_string = bit_string[:-padding_bits]
+            unpacked = unpacked[:-padding_bits]
         return unpacked
